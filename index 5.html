@@ -1,0 +1,859 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WordPress Course - FICER - Digital Education Institute</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #3B82F6;       /* Vibrant Blue */
+            --primary-dark: #2563EB;  /* Darker Blue */
+            --primary-light: #60A5FA; /* Light Blue */
+            --accent: #8B5CF6;        /* Purple Accent */
+            --white: #ffffff;
+            --light-bg: #F0F9FF;
+            --text-dark: #1F2937;
+            --text-light: #6B7280;
+            --border: #E5E7EB;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, .display-font {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+        }
+
+            /* Professional Navbar */
+        .navbar {
+            padding: 15px 0;
+            background-color: var(--white) !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+        
+        .nav-item {
+            margin: 0 5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            padding: 8px 15px !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+        
+        .dropdown-item {
+            padding: 8px 20px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--light-bg);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        /* colour */
+        :root {
+    --primary: #800080;       /* Pure Purple */
+    --primary-dark: #4B0082;  /* Dark Purple */
+    --primary-light: #BA55D3; /* Light Purple */
+    --accent: #FF69B4;        /* Pink Accent (rehne do for contrast) */
+    --white: #ffffff;
+    --light-bg: #F5E6FF;      /* Light Purple Background */
+    --text-dark: #2D0033;     /* Dark Purple for text */
+    --text-light: #7A5C99;    /* Light text shade */
+    --border: #D8BFD8;        /* Lavender border */
+}
+        /* WordPress Hero */
+        .wp-hero {
+            background: linear-gradient(135deg, rgba(128, 0, 128, 0.9) 0%, rgba(75, 0, 130, 0.9) 100%), 
+                        url(word.jpg);
+            background-size: cover;
+            background-position: center;
+            padding: 140px 0 100px;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .wp-hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 25px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .wp-hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 50px;
+            opacity: 0.9;
+        }
+
+        /* Course Highlights Cards */
+        .highlight-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.1);
+            border-top: 4px solid var(--primary);
+            transition: all 0.4s ease;
+        }
+        
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.15);
+        }
+        
+        .highlight-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        /* Platform Badges */
+        .platform-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 18px;
+            background-color: var(--light-bg);
+            color: var(--primary-dark);
+            border-radius: 30px;
+            margin-right: 12px;
+            margin-bottom: 12px;
+            font-weight: 500;
+            border: 1px solid var(--border);
+            transition: all 0.3s ease;
+        }
+        
+        .platform-badge:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-2px);
+        }
+        
+        /* Project Showcase */
+        .project-card {
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+            transition: all 0.4s ease;
+            height: 100%;
+        }
+        
+        .project-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.12);
+        }
+        
+        .project-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+        
+        .project-info {
+            padding: 20px;
+            background: var(--white);
+        }
+
+        /* Instructor Card */
+        .instructor-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.1);
+            position: relative;
+            overflow: hidden;
+            border: none;
+        }
+        
+        .instructor-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+        }
+        
+        .instructor-img {
+            width: 160px;
+            height: 160px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 25px;
+            border: 5px solid var(--light-bg);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .instructor-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-light);
+}
+
+        /* Modern Buttons */
+        .btn {
+            padding: 12px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.3);
+        }
+        
+        .btn-accent {
+            background-color: var(--accent);
+            border-color: var(--accent);
+            color: white;
+        }
+        
+        .btn-accent:hover {
+            background-color: #7C3AED;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(139, 92, 246, 0.3);
+        }
+
+        /* Section Styling */
+        .section-title {
+            position: relative;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+        
+        .section-title::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            bottom: -10px;
+            left: 0;
+            border-radius: 2px;
+        }
+        
+        .section-subtitle {
+            color: var(--text-light);
+            max-width: 700px;
+            margin: 0 auto 50px;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991.98px) {
+            .wp-hero h1 {
+                font-size: 2.8rem;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .wp-hero h1 {
+                font-size: 2.3rem;
+            }
+            
+            .wp-hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 80px 0 0;
+        }
+        
+        .footer-logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social-link:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--white);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: none;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-bottom-text {
+            text-align: center;
+            margin-bottom: 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+         <!-- Professional Navbar with Complete Linking -->
+  <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <img src="image.png" alt="FICER Logo" width="200" height="140">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><b>Home</b></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive">
+                            About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="index 7.html">About Institute</a></li>
+                            <li><a class="dropdown-item" href="index 8.html">Facilities</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="coursesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive;">
+                            Courses
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="coursesDropdown">
+                            <li><a class="dropdown-item" href="index 1.html">All Courses</a></li>
+                            <li><a class="dropdown-item" href="index 2.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="index 3.html">Graphic Design</a></li>
+                            <li><a class="dropdown-item" href="index 4.html">Digital Marketing</a></li>
+                            <li><a class="dropdown-item" href="index 5.html">WordPress Development</a></li>
+                            <li><a class="dropdown-item" href="index 6.html">MS Office</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 9.html" style="font-family: cursive;">
+                            Admissions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 10.html" style="font-family: cursive;">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 11.html" style="font-family: cursive;">Blog</a>
+                    </li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="index 12.html" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Hero Section -->
+    <section class="wp-hero">
+        <div class="container">
+            <h1 class="display-4">WordPress Development</h1>
+            <p class="lead">Build professional websites without coding using the world's most popular CMS platform</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="#apply" class="btn btn-accent btn-lg px-4">
+                    <i class="fas fa-paper-plane me-2"></i>Enroll Now
+                </a>
+                <a href="#curriculum" class="btn btn-outline-light btn-lg px-4">
+                    <i class="fas fa-book-open me-2"></i>Curriculum
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Course Highlights -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-3">
+                    <div class="highlight-card text-center">
+                        <div class="highlight-icon mx-auto">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+                        <h5>No Coding Required</h5>
+                        <p class="mb-0">Build websites without programming knowledge</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="highlight-card text-center">
+                        <div class="highlight-icon mx-auto">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <h5>Freelance Ready</h5>
+                        <p class="mb-0">Start your web design business immediately</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="highlight-card text-center">
+                        <div class="highlight-icon mx-auto">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <h5>Hands-on Projects</h5>
+                        <p class="mb-0">Build 5+ real websites during the course</p>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-3">
+                    <div class="highlight-card text-center">
+                        <div class="highlight-icon mx-auto">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <h5>Expert Instructors</h5>
+                        <p class="mb-0">Learn from professional WordPress developers</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Course Details -->
+    <section class="py-5">
+        <div class="container py-5">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0">
+                    <h2 class="section-title">Create Any Website</h2>
+                    <p class="lead">WordPress powers over 40% of all websites, from simple blogs to complex e-commerce stores.</p>
+                    <p>Our comprehensive training will teach you to build professional websites for clients or your own business using WordPress's powerful features and ecosystem.</p>
+                    
+                    <div class="mt-4">
+                        <span class="platform-badge"><i class="fas fa-blog me-2"></i>Blogs</span>
+                        <span class="platform-badge"><i class="fas fa-store me-2"></i>E-commerce</span>
+                        <span class="platform-badge"><i class="fas fa-briefcase me-2"></i>Business Sites</span>
+                        <span class="platform-badge"><i class="fas fa-newspaper me-2"></i>News Portals</span>
+                        <span class="platform-badge"><i class="fas fa-graduation-cap me-2"></i>Learning Portals</span>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <img src="https://images.unsplash.com/photo-1547658719-da2b51169166?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1528&q=80" alt="WordPress Development" class="img-fluid rounded-3 shadow">
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Student Projects -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Student Projects</h2>
+                <p class="section-subtitle">Examples of websites created by our students</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1552664730-d307ca884978?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Business Website">
+                        <div class="project-info">
+                            <h5>Business Website</h5>
+                            <p class="mb-0 text-muted">Corporate site with contact forms</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1467232004584-a241de8bcf5d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1469&q=80" alt="E-commerce Store">
+                        <div class="project-info">
+                            <h5>E-commerce Store</h5>
+                            <p class="mb-0 text-muted">WooCommerce online shop</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="project-card">
+                        <img src="https://images.unsplash.com/photo-1499750310107-5fef28a66643?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" alt="Blog Platform">
+                        <div class="project-info">
+                            <h5>Blog Platform</h5>
+                            <p class="mb-0 text-muted">Multi-author blogging site</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Curriculum -->
+    <section class="py-5" id="curriculum">
+        <div class="container py-5">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Course Curriculum</h2>
+                <p class="section-subtitle">Comprehensive training covering all aspects of WordPress development</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fab fa-wordpress"></i>
+                        </div>
+                        <h4>WordPress Basics</h4>
+                        <ul class="ps-3">
+                            <li>CMS fundamentals</li>
+                            <li>Installation & setup</li>
+                            <li>Dashboard overview</li>
+                            <li>Posts vs Pages</li>
+                            <li>User management</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-paint-brush"></i>
+                        </div>
+                        <h4>Themes & Design</h4>
+                        <ul class="ps-3">
+                            <li>Theme installation</li>
+                            <li>Customization options</li>
+                            <li>Page builders (Elementor)</li>
+                            <li>Child themes</li>
+                            <li>Responsive design</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-puzzle-piece"></i>
+                        </div>
+                        <h4>Plugins & Functionality</h4>
+                        <ul class="ps-3">
+                            <li>Essential plugins</li>
+                            <li>Contact forms</li>
+                            <li>SEO optimization</li>
+                            <li>Security plugins</li>
+                            <li>Performance optimization</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-store"></i>
+                        </div>
+                        <h4>E-commerce with WooCommerce</h4>
+                        <ul class="ps-3">
+                            <li>Store setup</li>
+                            <li>Product management</li>
+                            <li>Payment gateways</li>
+                            <li>Shipping options</li>
+                            <li>Order processing</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-tools"></i>
+                        </div>
+                        <h4>Custom Development</h4>
+                        <ul class="ps-3">
+                            <li>Custom post types</li>
+                            <li>Theme development basics</li>
+                            <li>Plugin development intro</li>
+                            <li>Hooks & filters</li>
+                            <li>API integration</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <div class="highlight-card">
+                        <div class="highlight-icon">
+                            <i class="fas fa-server"></i>
+                        </div>
+                        <h4>Deployment & Maintenance</h4>
+                        <ul class="ps-3">
+                            <li>Domain & hosting</li>
+                            <li>Migration techniques</li>
+                            <li>Backup strategies</li>
+                            <li>Security best practices</li>
+                            <li>Performance monitoring</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Instructor -->
+    <section class="py-5 bg-light">
+        <div class="container py-5">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="instructor-card">
+                        <img src="Muzzamil.jpg" alt="Instructor" class="instructor-img">
+                        <h3>Muhammad Muzammi</h3>
+                        <p class="text-primary mb-3">WordPress Developer & Instructor</p>
+                        <p class="mb-4">With 8+ years of experience building WordPress sites for clients worldwide, Ali has created over 200 WordPress websites. He specializes in e-commerce solutions and custom theme development, and loves teaching others how to harness WordPress's power.</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                <i class="fab fa-wordpress me-2"></i>Portfolio
+                            </a>
+                            <a href="#" class="btn btn-sm btn-outline-primary">
+                                <i class="fab fa-linkedin-in me-2"></i>LinkedIn
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA -->
+    <section class="py-5 text-white" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);" id="apply">
+        <div class="container py-5 text-center">
+            <h2 class="display-5 mb-4">Ready to Build Websites with WordPress?</h2>
+            <p class="lead mb-5">Join our next batch and start your journey as a WordPress developer</p>
+            <div class="d-flex flex-wrap gap-3 justify-content-center">
+                <a href="index 7.html" class="btn btn-accent btn-lg px-4">
+                    <i class="fas fa-paper-plane me-2"></i>Apply Now
+                </a>
+                <a href="index 10.html" class="btn btn-outline-light btn-lg px-4">
+                    <i class="fas fa-question-circle me-2"></i>Ask Questions
+                </a>
+            </div>
+        </div>
+    </section>
+        <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-logo">
+                        <i class="fas fa-graduation-cap me-2"></i>FICER
+                    </a>
+                    <div class="footer-about">
+                        <p>Fatima Institute of Computer Education & Resources (FICER) is a leading training institute providing quality digital education in Pakistan.</p>
+                        <div class="footer-social">
+                            <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index 1.html">Courses</a></li>
+                        <li><a href="index 12.html">Admissions</a></li>
+                        <li><a href="index 10.html">Contact</a></li>
+                        <li><a href="index 11.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Courses</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index 2.html">Web Development</a></li>
+                        <li><a href="index 3.html">Graphic Design</a></li>
+                        <li><a href="index 4.html">Digital Marketing</a></li>
+                        <li><a href="index 5.html">WordPress Development</a></li>
+                        <li><a href="index 6.html">Mobile App Dev</a></li>
+                        <li><a href="index 1.html">Diploma Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-map-marker-alt mt-1 me-3"></i>
+                        <div>12km Near Faisalabad Road, Okara, Pakistan</div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-phone-alt mt-1 me-3"></i>
+                        <div>
+                            +92 300 1234567<br>
+                            +92 42 12345678
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <i class="fas fa-envelope mt-1 me-3"></i>
+                        <div>
+                            info@ficer.edu.pk<br>
+                            admissions@ficer.edu.pk
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-bottom-text mb-0">
+                    &copy; 2023 FICER - Fatima Institute of Computer Education & Resources. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- Back to Top -->
+    <a href="#" class="btn btn-primary btn-lg back-to-top shadow" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/923001234567" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            if (window.scrollY > 100) {
+                document.querySelector('.navbar').classList.add('scrolled');
+                document.getElementById('backToTop').style.display = 'flex';
+            } else {
+                document.querySelector('.navbar').classList.remove('scrolled');
+                document.getElementById('backToTop').style.display = 'none';
+            }
+        });
+        
+        // Back to top button
+        document.getElementById('backToTop').addEventListener('click', function(e) {
+            e.preventDefault();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply Now - FICER - Digital Education Institute</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7e22ce;       /* Purple */
+            --primary-dark: #581c87;  /* Dark Purple */
+            --primary-light: #a855f7; /* Light Purple */
+            --white: #ffffff;
+            --light-bg: #f9fafb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+      
+            /* Professional Navbar */
+        .navbar {
+            padding: 15px 0;
+            background-color: var(--white) !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+        
+        .nav-item {
+            margin: 0 5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            padding: 8px 15px !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+        
+        .dropdown-item {
+            padding: 8px 20px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--light-bg);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        /* Apply Hero Section */
+          /* Apply Hero Section - Fixed */
+    .apply-hero {
+           background: linear-gradient(rgba(88, 28, 135, 0.9), rgba(88, 28, 135, 0.9)), 
+            url(apply\ 1.webp);
+        background-size: cover;
+        background-position: center;
+        background-repeat: no-repeat;
+        padding: 100px 0 60px;
+        color: var(--white);
+        text-align: center;
+        position: relative;
+        height: 500px;
+    }
+        
+        .apply-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .apply-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+
+        /* Application Form Section */
+        .application-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .application-form {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+        }
+        
+        .form-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .form-header h2 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        
+        .form-header p {
+            color: var(--text-light);
+        }
+        
+        .form-control {
+            height: 50px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            padding: 10px 15px;
+            margin-bottom: 20px;
+        }
+        
+        textarea.form-control {
+            height: 120px;
+            resize: none;
+        }
+        
+        .form-control:focus {
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 0.25rem rgba(126, 34, 206, 0.25);
+        }
+        
+        .form-label {
+            font-weight: 500;
+            color: var(--primary-dark);
+            margin-bottom: 8px;
+        }
+        
+        .form-check-label {
+            color: var(--text-light);
+        }
+        
+        .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+        
+        .form-check-input:focus {
+            box-shadow: 0 0 0 0.25rem rgba(126, 34, 206, 0.25);
+        }
+        
+        .required-field::after {
+            content: "*";
+            color: #dc3545;
+            margin-left: 4px;
+        }
+
+        /* Application Steps */
+        .application-steps {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+        }
+        
+        .step-card {
+            display: flex;
+            margin-bottom: 30px;
+        }
+        
+        .step-number {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .step-content h5 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .step-content p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 80px 0 0;
+        }
+        
+        .footer-logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social-link:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--white);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: none;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-bottom-text {
+            text-align: center;
+            margin-bottom: 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(126, 34, 206, 0.3);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            background-color: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .btn-light {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+        
+        .btn-light:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-dark);
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            display: none;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991.98px) {
+            .apply-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .application-steps {
+                margin-bottom: 40px;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .apply-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .application-form {
+                padding: 30px;
+            }
+            
+            .footer {
+                text-align: center;
+            }
+            
+            .footer-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 575.98px) {
+            .apply-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+            <!-- Professional Navbar with Complete Linking -->
+   <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <img src="image.png" alt="FICER Logo" width="200" height="140">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><b>Home</b></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive">
+                            About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="index 7.html">About Institute</a></li>
+                            <li><a class="dropdown-item" href="index 8.html">Facilities</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="coursesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive;">
+                            Courses
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="coursesDropdown">
+                            <li><a class="dropdown-item" href="index 1.html">All Courses</a></li>
+                            <li><a class="dropdown-item" href="index 2.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="index 3.html">Graphic Design</a></li>
+                            <li><a class="dropdown-item" href="index 4.html">Digital Marketing</a></li>
+                            <li><a class="dropdown-item" href="index 5.html">WordPress Development</a></li>
+                            <li><a class="dropdown-item" href="index 6.html">MS Office</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 9.html" style="font-family: cursive;">
+                            Admissions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 10.html" style="font-family: cursive;">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 11.html" style="font-family: cursive;">Blog</a>
+                    </li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="index 12.html" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Apply Hero Section -->
+    <section class="apply-hero">
+        <div class="container">
+            <h1>Apply for Admission</h1>
+            <p>Start your journey towards a successful digital career by applying to FICER Institute today.</p>
+        </div>
+    </section>
+    
+    <!-- Application Form Section -->
+    <section class="application-section">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="application-form">
+                        <div class="form-header">
+                            <h2>Admission Application Form</h2>
+                            <p>Please fill out this form completely and accurately. Fields marked with <span class="text-danger">*</span> are required.</p>
+                        </div>
+                        
+                        <form id="admissionForm">
+                            <!-- Personal Information -->
+                            <h5 class="mb-4 text-primary">Personal Information</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="fullName" class="form-label required-field">Full Name</label>
+                                    <input type="text" class="form-control" id="fullName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="fatherName" class="form-label required-field">Father's Name</label>
+                                    <input type="text" class="form-control" id="fatherName" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="cnic" class="form-label required-field">CNIC/B-Form Number</label>
+                                    <input type="text" class="form-control" id="cnic" placeholder="XXXXX-XXXXXXX-X" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="dob" class="form-label required-field">Date of Birth</label>
+                                    <input type="date" class="form-control" id="dob" required>
+                                </div>
+                            </div>
+                            
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label required-field">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label required-field">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label for="address" class="form-label required-field">Full Address</label>
+                                <textarea class="form-control" id="address" required></textarea>
+                            </div>
+                            
+                            <!-- Course Selection -->
+                            <h5 class="mb-4 text-primary">Course Information</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="course" class="form-label required-field">Select Course</label>
+                                    <select class="form-control" id="course" required>
+                                        <option value="">-- Select Course --</option>
+                                        <option value="web-development">Web Development</option>
+                                        <option value="graphic-design">Graphic Design</option>
+                                        <option value="digital-marketing">Digital Marketing</option>
+                                        <option value="wordpress">WordPress Development</option>
+                                        <option value="ms-office">MS Office Professional</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="batch" class="form-label required-field">Preferred Batch</label>
+                                    <select class="form-control" id="batch" required>
+                                        <option value="">-- Select Batch --</option>
+                                        <option value="morning">Morning (9:00 AM - 12:00 PM)</option>
+                                        <option value="afternoon">Afternoon (2:00 PM - 5:00 PM)</option>
+                                        <option value="evening">Evening (6:00 PM - 9:00 PM)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="form-label">How did you hear about us?</label>
+                                <div class="row">
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="friend">
+                                            <label class="form-check-label" for="friend">
+                                                Friend/Family
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="social">
+                                            <label class="form-check-label" for="social">
+                                                Social Media
+                                            </label>
+                                        </div>
+                                    </div>
+                                    <div class="col-md-4">
+                                        <div class="form-check">
+                                            <input class="form-check-input" type="radio" name="source" id="other">
+                                            <label class="form-check-label" for="other">
+                                                Other
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Education Background -->
+                            <h5 class="mb-4 text-primary">Education Background</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="education" class="form-label required-field">Highest Education</label>
+                                    <select class="form-control" id="education" required>
+                                        <option value="">-- Select --</option>
+                                        <option value="matric">Matric</option>
+                                        <option value="intermediate">Intermediate</option>
+                                        <option value="bachelor">Bachelor</option>
+                                        <option value="master">Master</option>
+                                        <option value="other">Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="institute" class="form-label">Institute Name</label>
+                                    <input type="text" class="form-control" id="institute">
+                                </div>
+                            </div>
+                            
+                            <!-- Payment Information -->
+                            <h5 class="mb-4 text-primary">Payment Information</h5>
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <label for="payment" class="form-label required-field">Payment Method</label>
+                                    <select class="form-control" id="payment" required>
+                                        <option value="">-- Select --</option>
+                                        <option value="cash">Cash</option>
+                                        <option value="bank">Bank Transfer</option>
+                                        <option value="jazzcash">JazzCash</option>
+                                        <option value="easypaisa">EasyPaisa</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="installment" class="form-label required-field">Installment Plan</label>
+                                    <select class="form-control" id="installment" required>
+                                        <option value="">-- Select --</option>
+                                        <option value="full">Full Payment</option>
+                                        <option value="2-installments">2 Installments</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <!-- Terms and Conditions -->
+                            <div class="mb-4">
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox" id="terms" required>
+                                    <label class="form-check-label" for="terms">
+                                        I agree to the <a href="#" data-bs-toggle="modal" data-bs-target="#termsModal">Terms and Conditions</a> of FICER Institute
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Submit Button -->
+                            <div class="text-center">
+                                <button type="submit" class="btn btn-primary btn-lg">
+                                    <i class="fas fa-paper-plane me-2"></i>Submit Application
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="application-steps">
+                        <h3 class="mb-4 text-primary">Application Process</h3>
+                        
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <div class="step-content">
+                                <h5>Fill Application Form</h5>
+                                <p>Complete all required fields in the application form accurately.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <div class="step-content">
+                                <h5>Submit Documents</h5>
+                                <p>Bring these documents to our campus for verification:</p>
+                                <ul class="small text-muted">
+                                    <li>2 passport-sized photographs</li>
+                                    <li>CNIC/B-Form copy</li>
+                                    <li>Educational certificates</li>
+                                </ul>
+                            </div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <div class="step-content">
+                                <h5>Pay Admission Fee</h5>
+                                <p>Pay the admission fee through your preferred payment method.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="step-card">
+                            <div class="step-number">4</div>
+                            <div class="step-content">
+                                <h5>Get Enrollment Confirmation</h5>
+                                <p>Receive your enrollment confirmation and class schedule.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="alert alert-info mt-4">
+                            <h5 class="alert-heading">Need Help?</h5>
+                            <p class="mb-2">Contact our admissions office for assistance:</p>
+                            <p class="mb-1"><i class="fas fa-phone-alt me-2"></i> +92 300 1234567</p>
+                            <p class="mb-0"><i class="fas fa-envelope me-2"></i> admissions@ficer.edu.pk</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Terms and Conditions Modal -->
+    <div class="modal fade" id="termsModal" tabindex="-1" aria-labelledby="termsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="termsModalLabel">Terms and Conditions</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <h6>Admission Policy</h6>
+                    <p>1. Admission is granted on a first-come, first-served basis subject to availability of seats.</p>
+                    <p>2. The institute reserves the right to cancel or postpone any course if minimum enrollment is not achieved.</p>
+                    
+                    <h6 class="mt-4">Fee Policy</h6>
+                    <p>1. The admission fee must be paid in full or as per the selected installment plan.</p>
+                    <p>2. Fee once paid is non-refundable except in cases where the institute cancels the course.</p>
+                    
+                    <h6 class="mt-4">Attendance Policy</h6>
+                    <p>1. Students must maintain at least 75% attendance to be eligible for the certificate.</p>
+                    <p>2. Regular attendance is mandatory for successful completion of the course.</p>
+                    
+                    <h6 class="mt-4">Code of Conduct</h6>
+                    <p>1. Students must adhere to the institute's rules and regulations.</p>
+                    <p>2. Any misconduct may result in disciplinary action or expulsion from the institute.</p>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary" data-bs-dismiss="modal">I Understand</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+         <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-logo">
+                        <i class="fas fa-graduation-cap me-2"></i>FICER
+                    </a>
+                    <div class="footer-about">
+                        <p>Fatima Institute of Computer Education & Resources (FICER) is a leading training institute providing quality digital education in Pakistan.</p>
+                        <div class="footer-social">
+                            <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index 1.html">Courses</a></li>
+                        <li><a href="index 12.html">Admissions</a></li>
+                        <li><a href="index 10.html">Contact</a></li>
+                        <li><a href="index 11.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Courses</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index 2.html">Web Development</a></li>
+                        <li><a href="index 3.html">Graphic Design</a></li>
+                        <li><a href="index 4.html">Digital Marketing</a></li>
+                        <li><a href="index 5.html">WordPress Development</a></li>
+                        <li><a href="index 6.html">Mobile App Dev</a></li>
+                        <li><a href="index 1.html">Diploma Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-map-marker-alt mt-1 me-3"></i>
+                        <div>12km Near Faisalabad Road, Okara, Pakistan</div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-phone-alt mt-1 me-3"></i>
+                        <div>
+                            +92 300 1234567<br>
+                            +92 42 12345678
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <i class="fas fa-envelope mt-1 me-3"></i>
+                        <div>
+                            info@ficer.edu.pk<br>
+                            admissions@ficer.edu.pk
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-bottom-text mb-0">
+                    &copy; 2023 FICER - Fatima Institute of Computer Education & Resources. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- Back to Top Button -->
+    <a href="#" class="btn btn-primary btn-lg back-to-top shadow" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/923001234567" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 100) {
+                $('.navbar').addClass('scrolled');
+                $('#backToTop').fadeIn();
+            } else {
+                $('.navbar').removeClass('scrolled');
+                $('#backToTop').fadeOut();
+            }
+        });
+        
+        // Back to top button
+        $('#backToTop').click(function(e) {
+            e.preventDefault();
+            $('html, body').animate({scrollTop: 0}, '300');
+        });
+        
+        // Initialize dropdowns
+        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'))
+        var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+            return new bootstrap.Dropdown(dropdownToggleEl)
+        });
+        
+        // Form submission handling
+        $('#admissionForm').submit(function(e) {
+            e.preventDefault();
+            
+            // Simple validation
+            let isValid = true;
+            $(this).find('[required]').each(function() {
+                if ($(this).val() === '') {
+                    $(this).addClass('is-invalid');
+                    isValid = false;
+                } else {
+                    $(this).removeClass('is-invalid');
+                }
+            });
+            
+            if (!isValid) {
+                alert('Please fill all required fields.');
+                return;
+            }
+            
+            if (!$('#terms').is(':checked')) {
+                alert('You must agree to the terms and conditions.');
+                return;
+            }
+            
+            // Form is valid - show success message
+            alert('Thank you for your application! We will contact you soon for further process.');
+            this.reset();
+            
+            // In a real implementation, you would send the form data to your server here
+            // Example using AJAX:
+            /*
+            $.ajax({
+                url: 'process-application.php',
+                method: 'POST',
+                data: $(this).serialize(),
+                success: function(response) {
+                    alert('Application submitted successfully!');
+                    $('#admissionForm')[0].reset();
+                },
+                error: function() {
+                    alert('Error submitting application. Please try again.');
+                }
+            });
+            */
+        });
+        
+        // Remove invalid class when user starts typing
+        $('input, select, textarea').on('input change', function() {
+            if ($(this).val() !== '') {
+                $(this).removeClass('is-invalid');
+            }
+        });
+    </script>
+</body>
+</html>

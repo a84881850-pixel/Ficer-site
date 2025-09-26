@@ -1,0 +1,1765 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About FICER - Digital Education Institute</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Animate.css -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+     <!-- Add this to your head tag -->
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+        <!-- Add this to your head tag -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css">
+
+    <style>
+        :root {
+            --primary: #7e22ce;       /* Purple */
+            --primary-dark: #581c87;  /* Dark Purple */
+            --primary-light: #a855f7; /* Light Purple */
+            --white: #ffffff;
+            --light-bg: #f9fafb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Animation Classes */
+        .animate-element {
+            opacity: 0;
+            transition: all 0.8s ease;
+        }
+        
+        .fade-in {
+            opacity: 1;
+        }
+        
+        .slide-up {
+            transform: translateY(50px);
+        }
+        
+        .slide-up.animated {
+            transform: translateY(0);
+        }
+        
+        .slide-left {
+            transform: translateX(50px);
+        }
+        
+        .slide-left.animated {
+            transform: translateX(0);
+        }
+        
+        .slide-right {
+            transform: translateX(-50px);
+        }
+        
+        .slide-right.animated {
+            transform: translateX(0);
+        }
+        
+        .scale-in {
+            transform: scale(0.9);
+        }
+        
+        .scale-in.animated {
+            transform: scale(1);
+        }
+
+         /* Professional Navbar */
+        .navbar {
+            padding: 15px 0;
+            background-color: var(--white) !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+        
+        .nav-item {
+            margin: 0 5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            padding: 8px 15px !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+        
+        .dropdown-item {
+            padding: 8px 20px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--light-bg);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+        
+        /* Hero Section */
+        .about-hero {
+            background: linear-gradient(rgba(88, 28, 135, 0.8), rgba(88, 28, 135, 0.8)), 
+                        url(background.jpg);
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0;
+            color: var(--white);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .about-hero::after {
+            content: '';
+            position: absolute;
+            bottom: -50px;
+            left: 0;
+            width: 100%;
+            height: 100px;
+            background: var(--white);
+            clip-path: polygon(0 70%, 100% 0, 100% 100%, 0% 100%);
+        }
+        
+          /* Add these styles to your CSS */
+    .text-gradient-primary {
+        background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    
+    .bg-purple-opacity-05 {
+        background-color: rgba(126, 34, 206, 0.05);
+    }
+    
+    .hover-3d {
+        transition: all 0.5s ease;
+        transform: perspective(1000px);
+    }
+    
+    .hover-3d:hover {
+        transform: perspective(1000px) rotateY(5deg) rotateX(2deg) scale(1.02);
+        box-shadow: 0 20px 30px rgba(126, 34, 206, 0.2) !important;
+    }
+    
+    .scale-on-hover {
+        transition: all 0.5s ease;
+    }
+    
+    .hover-3d:hover .scale-on-hover {
+        transform: scale(1.05);
+    }
+    
+    .hover-scale {
+        transition: all 0.3s ease;
+    }
+    
+    .hover-scale:hover {
+        transform: scale(1.05) translateY(-3px);
+    }
+    
+    .z-index--1 {
+        z-index: -1;
+    }
+    
+    @keyframes morph {
+        0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    }
+    
+    @keyframes pulse {
+        0% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+        50% { transform: translate(-50%, -50%) scale(1.1); opacity: 0.4; }
+        100% { transform: translate(-50%, -50%) scale(1); opacity: 0.8; }
+    }
+    
+    /* Animation delays */
+    .animate__animated.animate__fadeInUp {
+        --animate-duration: 0.8s;
+    }
+    
+    @media (max-width: 992px) {
+        .about-img-container {
+            margin-bottom: 50px;
+        }
+        
+        .display-4 {
+            font-size: 2.5rem;
+        }
+    }
+    /* Add these styles to your CSS ceo */
+    .text-gradient-purple {
+        background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+    
+    .bg-purple-opacity-10 {
+        background-color: rgba(126, 34, 206, 0.1);
+    }
+    
+    .bg-purple-opacity-05 {
+        background-color: rgba(126, 34, 206, 0.05);
+    }
+    
+    .text-purple-opacity-20 {
+        color: rgba(126, 34, 206, 0.2);
+    }
+    
+    .btn-purple-soft {
+        background-color: rgba(126, 34, 206, 0.1);
+        color: #7e22ce;
+        border: none;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-purple-soft:hover {
+        background-color: #7e22ce;
+        color: white;
+        transform: translateY(-3px);
+    }
+    
+    .hover-tilt {
+        transition: all 0.5s ease;
+    }
+    
+    .hover-tilt:hover {
+        transform: rotate(1deg) scale(1.02);
+    }
+    
+    .hover-grayscale {
+        filter: grayscale(20%);
+        transition: all 0.5s ease;
+    }
+    
+    .hover-grayscale:hover {
+        filter: grayscale(0%);
+    }
+    
+    .hover-scale {
+        transition: all 0.3s ease;
+    }
+    
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+    
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .img-frame {
+        transition: all 0.5s ease;
+    }
+    
+    .icon-box {
+        transition: all 0.3s ease;
+    }
+    
+    li:hover .icon-box {
+        background-color: #7e22ce !important;
+    }
+    
+    li:hover .icon-box i {
+        color: white !important;
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(5deg); }
+        50% { transform: translateY(-15px) rotate(5deg); }
+        100% { transform: translateY(0px) rotate(5deg); }
+    }
+    
+    @keyframes morph {
+        0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    }
+    
+    /* Animation delays */
+    .animate__animated.animate__fadeInUp {
+        --animate-duration: 0.8s;
+    }
+    
+    @media (max-width: 992px) {
+        .ceo-img img {
+            max-width: 100% !important;
+        }
+        
+        .ps-lg-5 {
+            padding-left: 0 !important;
+            margin-top: 30px;
+        }
+        
+        .ceo-social {
+            justify-content: center;
+        }
+    }
+        .about-img:hover img {
+            transform: scale(1.05);
+        }
+
+    /* Add these styles to your CSS ceo */
+    .text-gradient-purple {
+        background: linear-gradient(135deg, #7e22ce 0%, #a855f7 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        display: inline-block;
+    }
+    
+    .bg-purple-opacity-10 {
+        background-color: rgba(126, 34, 206, 0.1);
+    }
+    
+    .bg-purple-opacity-05 {
+        background-color: rgba(126, 34, 206, 0.05);
+    }
+    
+    .text-purple-opacity-20 {
+        color: rgba(126, 34, 206, 0.2);
+    }
+    
+    .btn-purple-soft {
+        background-color: rgba(126, 34, 206, 0.1);
+        color: #7e22ce;
+        border: none;
+        transition: all 0.3s ease;
+    }
+    
+    .btn-purple-soft:hover {
+        background-color: #7e22ce;
+        color: white;
+        transform: translateY(-3px);
+    }
+    
+    .hover-tilt {
+        transition: all 0.5s ease;
+    }
+    
+    .hover-tilt:hover {
+        transform: rotate(1deg) scale(1.02);
+    }
+    
+    .hover-grayscale {
+        filter: grayscale(20%);
+        transition: all 0.5s ease;
+    }
+    
+    .hover-grayscale:hover {
+        filter: grayscale(0%);
+    }
+    
+    .hover-scale {
+        transition: all 0.3s ease;
+    }
+    
+    .hover-scale:hover {
+        transform: scale(1.05);
+    }
+    
+    .animate-float {
+        animation: float 6s ease-in-out infinite;
+    }
+    
+    .img-frame {
+        transition: all 0.5s ease;
+    }
+    
+    .icon-box {
+        transition: all 0.3s ease;
+    }
+    
+    li:hover .icon-box {
+        background-color: #7e22ce !important;
+    }
+    
+    li:hover .icon-box i {
+        color: white !important;
+    }
+    
+    @keyframes float {
+        0% { transform: translateY(0px) rotate(5deg); }
+        50% { transform: translateY(-15px) rotate(5deg); }
+        100% { transform: translateY(0px) rotate(5deg); }
+    }
+    
+    @keyframes morph {
+        0% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+        50% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; }
+        100% { border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; }
+    }
+    
+    /* Animation delays */
+    .animate__animated.animate__fadeInUp {
+        --animate-duration: 0.8s;
+    }
+    
+    @media (max-width: 992px) {
+        .ceo-img img {
+            max-width: 100% !important;
+        }
+        
+        .ps-lg-5 {
+            padding-left: 0 !important;
+            margin-top: 30px;
+        }
+        
+        .ceo-social {
+            justify-content: center;
+        }
+    }
+
+        /* Vision/Mission Cards */
+        .vm-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: all 0.4s ease;
+            border: 1px solid var(--border);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .vm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(126, 34, 206, 0.1);
+        }
+        
+        .vm-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--white);
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            margin-bottom: 20px;
+        }
+        
+        .vm-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        
+        .vm-text {
+            color: var(--text-light);
+            font-size: 1rem;
+            line-height: 1.7;
+        }
+
+        /* Values Section */
+        .values-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .value-item {
+            text-align: center;
+            padding: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .value-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 30px;
+            transition: all 0.3s ease;
+        }
+        
+        .value-item:hover .value-icon {
+            transform: rotateY(180deg);
+            background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+        }
+        
+        .value-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            color: var(--primary-dark);
+        }
+        
+        .value-text {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+        
+        /* Timeline Section */
+        .timeline-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+            position: relative;
+        }
+        
+        .timeline {
+            position: relative;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .timeline::after {
+            content: '';
+            position: absolute;
+            width: 6px;
+            background-color: var(--primary-light);
+            top: 0;
+            bottom: 0;
+            left: 50%;
+            margin-left: -3px;
+            border-radius: 10px;
+        }
+        
+        .timeline-item {
+            padding: 10px 40px;
+            position: relative;
+            width: 50%;
+            opacity: 0;
+            transition: all 0.5s ease;
+        }
+        
+        .timeline-item.animated {
+            opacity: 1;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            width: 25px;
+            height: 25px;
+            right: -12px;
+            background-color: var(--white);
+            border: 4px solid var(--primary);
+            top: 15px;
+            border-radius: 50%;
+            z-index: 1;
+        }
+        
+        .left {
+            left: 0;
+        }
+        
+        .right {
+            left: 50%;
+        }
+        
+        .right::after {
+            left: -12px;
+        }
+        
+        .timeline-content {
+            padding: 20px 30px;
+            background-color: var(--white);
+            position: relative;
+            border-radius: 12px;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .timeline-content:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 25px -5px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+        }
+        
+        .stat-card {
+            text-align: center;
+            padding: 30px;
+            border-radius: 12px;
+            background-color: rgba(255, 255, 255, 0.1);
+            margin: 15px;
+            transition: all 0.4s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-10px);
+            background-color: rgba(255, 255, 255, 0.2);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+        
+        .stat-icon {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* Team Section */
+        .team-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .team-card {
+            background: var(--white);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
+            transition: all 0.4s ease;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+        }
+        
+        .team-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(126, 34, 206, 0.2);
+        }
+        
+        .team-img {
+            height: 250px;
+            overflow: hidden;
+        }
+        
+        .team-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .team-card:hover .team-img img {
+            transform: scale(1.1);
+        }
+        
+        .team-info {
+            padding: 25px;
+            text-align: center;
+        }
+        
+        .team-info h3 {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .team-info p {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 0;
+        }
+        
+        /* Responsive Adjustments */
+        @media (max-width: 767.98px) {
+            .about-hero {
+                padding: 80px 0;
+            }
+            
+            .stat-number {
+                font-size: 2.5rem;
+            }
+            
+            .team-img {
+                height: 200px;
+            }
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 80px 0 0;
+        }
+        
+        .footer-logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social-link:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--white);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: none;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-bottom-text {
+            text-align: center;
+            margin-bottom: 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(126, 34, 206, 0.3);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            background-color: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .btn-light {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+        
+        .btn-light:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-dark);
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991.98px) {
+            .hero-title {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .hero-title {
+                font-size: 2.2rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .footer {
+                text-align: center;
+            }
+            
+            .footer-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 575.98px) {
+            .hero-title {
+                font-size: 2rem;
+            }
+            
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+        }
+       
+    </style>
+</head>
+<body>
+    <!-- Navbar (same as previous example) -->
+    <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <img src="image.png" alt="FICER Logo" width="200" height="140">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><b>Home</b></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive">
+                            About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="index 7.html">About Institute</a></li>
+                            <li><a class="dropdown-item" href="index 8.html">Facilities</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="coursesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive;">
+                            Courses
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="coursesDropdown">
+                            <li><a class="dropdown-item" href="index 1.html">All Courses</a></li>
+                            <li><a class="dropdown-item" href="index 2.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="index 3.html">Graphic Design</a></li>
+                            <li><a class="dropdown-item" href="index 4.html">Digital Marketing</a></li>
+                            <li><a class="dropdown-item" href="index 5.html">WordPress Development</a></li>
+                            <li><a class="dropdown-item" href="index 6.html">MS Office</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 9.html" style="font-family: cursive;">
+                            Admissions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 10.html" style="font-family: cursive;">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 11.html" style="font-family: cursive;">Blog</a>
+                    </li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="index 12.html" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Hero Section -->
+    <section class="about-hero">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-8 mx-auto text-center animate-element slide-up">
+                    <h1 class="display-3 fw-bold mb-4">About FICER Institute</h1>
+                    <p class="lead mb-0">Empowering students with digital skills since 2010</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CEO Section with Square Image -->
+<section class="py-5 bg-light position-relative overflow-hidden">
+    <!-- Decorative elements -->
+    <div class="position-absolute top-0 start-0 w-100 h-100">
+        <div class="position-absolute top-0 end-0 bg-purple-opacity-10" style="width: 300px; height: 300px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; transform: translate(30%, -30%); animation: morph 12s ease-in-out infinite;"></div>
+        <div class="position-absolute bottom-0 start-0 bg-purple-opacity-05" style="width: 200px; height: 200px; border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: translate(-30%, 30%); animation: morph 8s ease-in-out infinite;"></div>
+    </div>
+
+    <div class="container py-5 position-relative">
+        <div class="row align-items-center">
+            <!-- CEO Image (Square with rounded corners) -->
+            <div class="col-lg-4 mb-4 mb-lg-0">
+                <div class="ceo-img text-center animate__animated animate__fadeInLeft">
+                    <div class="img-container position-relative" style="max-width: 320px; margin: 0 auto;">
+                        <div class="img-frame rounded-4 overflow-hidden shadow-lg hover-tilt" style="border: 5px solid #7e22ce; padding: 5px; background: white;">
+                            <img src="ceo1.jpg" 
+                                 alt="CEO - FICER" 
+                                 class="img-fluid w-100 h-auto rounded-3 hover-grayscale"
+                                 style="transition: all 0.5s ease;">
+                        </div>
+                        <div class="position-absolute top-0 start-0 w-100 h-100 bg-purple-opacity-05 rounded-4 animate-float" style="z-index: -1; transform: rotate(5deg);"></div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- CEO Information -->
+            <div class="col-lg-8">
+                <div class="ps-lg-5 animate__animated animate__fadeInRight">
+                    <h2 class="display-5 fw-bold mb-3 text-gradient-purple">Message From Our CEO</h2>
+                    <h3 class="h4 mb-4 text-dark">Dr. Muhammad Ali Khan</h3>
+                    
+                    <div class="ceo-message mb-4 position-relative bg-white rounded-4 p-4 shadow-sm" style="border-left: 4px solid #7e22ce;">
+                        <div class="quote-icon text-purple-opacity-20" style="font-size: 80px; position: absolute; top: -30px; left: 10px; z-index: 0;">"</div>
+                        <div style="position: relative; z-index: 1;">
+                            <p class="lead fst-italic position-relative">"At FICER, we believe in transforming lives through digital education. Our mission is to bridge the gap between academia and industry by providing practical, job-oriented training."</p>
+                            
+                            <p class="position-relative">With over 15 years of experience in the IT education sector, Dr. Khan has pioneered digital learning initiatives across Pakistan. His vision for FICER is to create a world-class institute that empowers students with future-ready skills.</p>
+                            
+                            <ul class="list-unstyled position-relative mt-4">
+                                <li class="mb-3 animate__animated animate__fadeInUp" style="animation-delay: 0.2s;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box bg-purple-soft rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-graduation-cap text-purple"></i>
+                                        </div>
+                                        <span>PhD in Computer Science, LUMS</span>
+                                    </div>
+                                </li>
+                                <li class="mb-3 animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box bg-purple-soft rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-briefcase text-purple"></i>
+                                        </div>
+                                        <span>Former Director at Punjab IT Board</span>
+                                    </div>
+                                </li>
+                                <li class="mb-3 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box bg-purple-soft rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-award text-purple"></i>
+                                        </div>
+                                        <span>Recipient of Presidential Excellence Award in Education</span>
+                                    </div>
+                                </li>
+                                <li class="animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
+                                    <div class="d-flex align-items-center">
+                                        <div class="icon-box bg-purple-soft rounded-circle me-3" style="width: 40px; height: 40px; display: flex; align-items: center; justify-content: center;">
+                                            <i class="fas fa-users text-purple"></i>
+                                        </div>
+                                        <span>Founded FICER in 2010</span>
+                                    </div>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="ceo-social d-flex">
+                        <a href="#" class="btn btn-purple-soft btn-lg rounded-pill me-3 hover-scale px-4">
+                            <i class="fab fa-linkedin-in me-2"></i> Connect
+                        </a>
+                        <a href="#" class="btn btn-purple-soft btn-lg rounded-pill hover-scale px-4">
+                            <i class="fas fa-envelope me-2"></i> Contact
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+  <!-- Enhanced About Section with Advanced Animations -->
+     <section class="about-section py-5 position-relative">
+    <!-- Decorative elements -->
+    <div class="position-absolute top-0 end-0 w-50 h-100 overflow-hidden">
+        <div class="position-absolute bg-purple-opacity-05" style="width: 400px; height: 400px; border-radius: 30% 70% 70% 30% / 30% 30% 70% 70%; right: -100px; top: 50px; animation: morph 12s ease-in-out infinite;"></div>
+    </div>
+    
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <!-- Animated Image Column -->
+            <div class="col-lg-6 mb-5 mb-lg-0">
+                <div class="about-img-container position-relative animate__animated animate__fadeInLeft">
+                    <div class="img-frame rounded-4 overflow-hidden shadow-lg hover-3d" style="border: 5px solid white; transform-style: preserve-3d;">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1471&q=80" 
+                             alt="About FICER" 
+                             class="img-fluid w-100 h-auto scale-on-hover"
+                             style="transition: all 0.5s ease;">
+                    </div>
+                    <div class="position-absolute bottom-0 start-0 translate-middle bg-primary rounded-circle z-index--1" style="width: 100px; height: 100px; animation: pulse 4s ease infinite;"></div>
+                    <div class="position-absolute top-0 end-0 translate-middle bg-warning rounded-circle z-index--1" style="width: 80px; height: 80px; animation: pulse 3s ease infinite 1s;"></div>
+                </div>
+            </div>
+            
+            <!-- Content Column -->
+            <div class="col-lg-6 animate__animated animate__fadeInRight" style="animation-delay: 0.2s;">
+                <h2 class="display-4 fw-bold mb-3 text-gradient-primary">About FICER Institute</h2>
+                <p class="lead text-muted mb-4">Empowering the digital future through quality education and practical training</p>
+                
+                <div class="about-content">
+                    <p class="mb-3 position-relative ps-4" style="border-left: 3px solid #7e22ce;">
+                        <span class="position-absolute start-0 top-0 text-primary opacity-25 fs-1 lh-1">"</span>
+                        Fatima Institute of Computer Education & Resources (FICER) was established in 2010 with the aim to provide quality computer education in Pakistan. Over the years, we have grown to become a leading institute in digital education.
+                    </p>
+                    
+                    <p class="mb-4">Our institute is committed to creating an environment that fosters learning, innovation, and professional growth. We believe in equipping our students with not just technical skills but also the problem-solving abilities and creative thinking needed to excel in today's digital world.</p>
+                    
+                    <div class="key-features mb-4">
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center bg-light rounded-3 p-3 h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.3s;">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                        <i class="fas fa-graduation-cap text-primary fs-4"></i>
+                                    </div>
+                                    <span>15+ Years of Excellence</span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="d-flex align-items-center bg-light rounded-3 p-3 h-100 animate__animated animate__fadeInUp" style="animation-delay: 0.4s;">
+                                    <div class="bg-primary bg-opacity-10 rounded-circle p-3 me-3">
+                                        <i class="fas fa-users text-primary fs-4"></i>
+                                    </div>
+                                    <span>5000+ Successful Graduates</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="cta-buttons mt-5 animate__animated animate__fadeInUp" style="animation-delay: 0.5s;">
+                        <a href="#Vision & Mission" class="btn btn-primary btn-lg me-3 hover-scale">
+                            <i class="fas fa-bullseye me-2"></i>  Vision & Mission 
+                        </a>
+                        <a href="index 8.html" class="btn btn-outline-primary btn-lg hover-scale">
+                            <i class="fas fa-building me-2"></i>Our Facilities
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+    <!-- Vision & Mission Section -->
+    <section class="values-section" id="Vision & Mission">
+        <div class="container"> 
+            <div id="Vision & Mission"></div>
+            <div class="text-center mb-5 slide-up">
+                <h2 class="section-title" style="font-size: 45px; color: #7e22ce;"><b>Our Vision & Mission</b></h2>
+                <p class="section-subtitle">Guiding principles that drive our educational philosophy</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-6 slide-up">
+                    <div class="vm-card">
+                        <div class="vm-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3 class="vm-title">Our Vision</h3>
+                        <p class="vm-text">To be the premier institute for digital education in Pakistan, recognized for producing highly skilled professionals who drive innovation and technological advancement in the industry.</p>
+                        <p class="vm-text">We envision a future where every student graduating from FICER is equipped with the knowledge, skills, and ethical foundation to make meaningful contributions to the digital economy.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 slide-up" style="animation-delay: 0.2s;">
+                    <div class="vm-card">
+                        <div class="vm-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3 class="vm-title">Our Mission</h3>
+                        <p class="vm-text">To provide accessible, high-quality digital education that combines theoretical knowledge with practical application, preparing students for successful careers in technology and digital fields.</p>
+                        <p class="vm-text">We are committed to:</p>
+                        <ul class="vm-text">
+                            <li>Delivering industry-relevant curriculum</li>
+                            <li>Providing hands-on training with modern tools</li>
+                            <li>Fostering innovation and creativity</li>
+                            <li>Building strong industry partnerships</li>
+                            <li>Promoting lifelong learning</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Core Values Section -->
+    <section class="values-section" id="Our Faculty">
+        <div class="container">
+            <div class="text-center mb-5 slide-up">
+                <h2 class="section-title"  style="font-size: 45px; color: #7e22ce;"><b>Our Core Values</b></h2>
+                <p class="section-subtitle">The foundation of everything we do at FICER</p>
+            </div>
+            
+            <div class="row g-4">
+                <div class="col-md-4 slide-up">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3 class="value-title">Excellence</h3>
+                        <p class="value-text">We strive for the highest standards in education, continuously improving our programs to meet the evolving needs of the digital industry.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 slide-up" style="animation-delay: 0.1s;">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3 class="value-title">Innovation</h3>
+                        <p class="value-text">We foster creativity and encourage new ideas, preparing students to be forward-thinkers in the technology sector.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 slide-up" style="animation-delay: 0.2s;">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <h3 class="value-title">Community</h3>
+                        <p class="value-text">We build strong relationships among students, faculty, and industry partners to create a supportive learning environment.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 slide-up" style="animation-delay: 0.3s;">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-hand-holding-heart"></i>
+                        </div>
+                        <h3 class="value-title">Integrity</h3>
+                        <p class="value-text">We maintain the highest ethical standards in all our interactions and instill these values in our students.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 slide-up" style="animation-delay: 0.4s;">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-globe"></i>
+                        </div>
+                        <h3 class="value-title">Accessibility</h3>
+                        <p class="value-text">We believe quality education should be available to all, regardless of background or financial circumstances.</p>
+                    </div>
+                </div>
+                
+                <div class="col-md-4 slide-up" style="animation-delay: 0.5s;">
+                    <div class="value-item">
+                        <div class="value-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <h3 class="value-title">Growth</h3>
+                        <p class="value-text">We are committed to the continuous growth and development of both our students and our institution.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+     <!-- Team Section -->
+    <section class="team-section"  id="Our Team">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold text-primary-dark" style="font-size: 45px; color: #7e22ce;"><b>Meet Our Teachers</b></h2>
+                <p class="lead text-muted">The professionals behind our success</p>
+            </div>
+            
+            <div class="row g-4">
+                <!-- Team Member 1 -->
+                <div class="col-md-6 col-lg-3" >
+                    <div class="team-card animate-element slide-up">
+                        <div class="team-img"  style="height: 300px;">
+                            <img src="Shafiq Ahmad.jpg" style="height: 340px;"
+                                 alt="Team Member"   
+                                 class="img-fluid">
+                        </div>
+                        <div class="team-info">
+                            <h3>Muhammad Shafiq</h3>
+                            <p>Graphic Designer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 2 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="team-card animate-element slide-up" data-delay="0.2s">
+                        <div class="team-img"  style="height: 300px;">
+                            <img src="ehtsham.jpeg" style="height: 340px;" 
+                                 alt="Team Member" 
+                                 class="img-fluid">
+                        </div>
+                        <div class="team-info">
+                            <h3>Ehtisham Sarwar</h3>
+                            <p>Web Developer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 3 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="team-card animate-element slide-up" data-delay="0.4s">
+                        <div class="team-img" style="height: 300px;">
+                            <img src="Muzzamil.jpg" style="height: 340px;"
+                                 alt="Team Member" 
+                                 class="img-fluid">
+                        </div>
+                        <div class="team-info">
+                            <h3>Muhammad Muzammil</h3>
+                            <p>Wordpress Developer</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Team Member 4 -->
+                <div class="col-md-6 col-lg-3">
+                    <div class="team-card animate-element slide-up" data-delay="0.6s">
+                        <div class="team-img" style="height: 300px;">
+                            <img src="Haris.jpeg" style="height: 340px;"
+                                 alt="Team Member" 
+                                 class="img-fluid">
+                        </div>
+                        <div class="team-info">
+                            <h3>Haris Aziz</h3>
+                            <p>Digital Marketer</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+         <div class="text-center mt-5 slide-up" style="animation-delay: 0.8s;">
+            <a href="index 13.html" class="btn btn-primary">
+                <i class="fas fa-users me-2"></i>Meet Full Team
+            </a>
+        </div>
+    </div>
+    </section>
+    
+</section>
+    
+    <!-- Timeline Section -->
+       <section class="timeline-section">
+        <div class="container">
+            <div class="text-center mb-5 slide-up">
+                <h2 class="section-title" style="font-size: 45px; color: #7e22ce;"><b>Our Journey</b></h2>
+                <p class="section-subtitle">Key milestones in FICER's history</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item left slide-up">
+                    <div class="timeline-content">
+                        <div class="timeline-date" style="color: #7e22ce;">2010</div>
+                        <h3 style="color: #7e22ce;">Institute Founded</h3>
+                        <p>FICER was established with a vision to provide quality computer education in Okara, starting with just 2 classrooms and 3 faculty members.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right slide-up" style="animation-delay: 0.2s;">
+                    <div class="timeline-content">
+                        <div class="timeline-date" style="color: #7e22ce;">2012</div>
+                        <h3 style="color: #7e22ce;">First Expansion</h3>
+                        <p>We expanded our campus and introduced new courses in web development and graphic design, doubling our student enrollment.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left slide-up" style="animation-delay: 0.4s;">
+                    <div class="timeline-content">
+                        <div class="timeline-date" style="color: #7e22ce;">2015</div>
+                        <h3 style="color: #7e22ce;">Industry Partnerships</h3>
+                        <p>Established partnerships with leading tech companies to provide internship opportunities for our students.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right slide-up" style="animation-delay: 0.6s;">
+                    <div class="timeline-content">
+                        <div class="timeline-date" style="color: #7e22ce;">2018</div>
+                        <h3 style="color: #7e22ce;">New Campus</h3>
+                        <p>Moved to our current location with state-of-the-art computer labs and facilities to accommodate growing demand.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item left slide-up" style="animation-delay: 0.8s;">
+                    <div class="timeline-content">
+                        <div class="timeline-date" style="color: #7e22ce;">2020</div>
+                        <h3 style="color: #7e22ce;">Online Learning</h3>
+                        <p>Launched our online learning platform to continue education during the pandemic, which became a permanent offering.</p>
+                    </div>
+                </div>
+                
+                <div class="timeline-item right slide-up" style="animation-delay: 1s;">
+                    <div class="timeline-content">
+                        <div class="timeline-date" style="color: #7e22ce;">2023</div>
+                        <h3 style="color: #7e22ce;">5000+ Graduates</h3>
+                        <p>Celebrated our 5000th graduate, with many now working at top tech companies in Pakistan and internationally.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Stats Section -->
+     <section class="stats-section">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="display-4 fw-bold mb-3">Our Achievements</h2>
+                <p class="lead opacity-75">Numbers that showcase our impact</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card animate-element slide-up">
+                        <div class="stat-icon">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <div class="stat-number" data-count="1500">0</div>
+                        <h3 class="h4">Students Trained</h3>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card animate-element slide-up" data-delay="0.2s">
+                        <div class="stat-icon">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                        </div>
+                        <div class="stat-number" data-count="25">0</div>
+                        <h3 class="h4">Expert Instructors</h3>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card animate-element slide-up" data-delay="0.4s">
+                        <div class="stat-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div class="stat-number" data-count="50">0</div>
+                        <h3 class="h4">Courses Offered</h3>
+                    </div>
+                </div>
+                
+                <div class="col-md-6 col-lg-3">
+                    <div class="stat-card animate-element slide-up" data-delay="0.6s">
+                        <div class="stat-icon">
+                            <i class="fas fa-briefcase"></i>
+                        </div>
+                        <div class="stat-number" data-count="85">0</div>
+                        <h3 class="h4">Placement Rate</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="py-5 bg-light">
+        <div class="container text-center animate-element scale-in">
+            <h2 class="display-4 fw-bold mb-4" style="color: #7e22ce;">Ready to Join FICER?</h2>
+            <p class="lead mb-5 text-muted">Take the first step towards your digital career today</p>
+            <div class="d-flex justify-content-center gap-3 flex-wrap">
+                <a href="index 1.html" class="btn btn-primary btn-lg px-4 py-3">
+                    <i class="fas fa-book-open me-2"></i>Explore Courses
+                </a>
+                <a href="index 10.html" class="btn btn-outline-primary btn-lg px-4 py-3">
+                    <i class="fas fa-phone-alt me-2"></i>Contact Admissions
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer (same as previous example) -->
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-logo">
+                        <i class="fas fa-graduation-cap me-2"></i>FICER
+                    </a>
+                    <div class="footer-about">
+                        <p>Fatima Institute of Computer Education & Resources (FICER) is a leading training institute providing quality digital education in Pakistan.</p>
+                        <div class="footer-social">
+                            <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index 1.html">Courses</a></li>
+                        <li><a href="index 12.html">Admissions</a></li>
+                        <li><a href="index 10.html">Contact</a></li>
+                        <li><a href="index 11.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Courses</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index 2.html">Web Development</a></li>
+                        <li><a href="index 3.html">Graphic Design</a></li>
+                        <li><a href="index 4.html">Digital Marketing</a></li>
+                        <li><a href="index 5.html">WordPress Development</a></li>
+                        <li><a href="index 6.html">Mobile App Dev</a></li>
+                        <li><a href="index 1.html">Diploma Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-map-marker-alt mt-1 me-3"></i>
+                        <div>12km Near Faisalabad Road, Okara, Pakistan</div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-phone-alt mt-1 me-3"></i>
+                        <div>
+                            +92 300 1234567<br>
+                            +92 42 12345678
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <i class="fas fa-envelope mt-1 me-3"></i>
+                        <div>
+                            info@ficer.edu.pk<br>
+                            admissions@ficer.edu.pk
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-bottom-text mb-0">
+                    &copy; 2023 FICER - Fatima Institute of Computer Education & Resources. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    
+   
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    
+    <!-- Custom JavaScript for Animations -->
+    <script>
+        // Animation on Scroll
+        function animateElements() {
+            const elements = document.querySelectorAll('.animate-element');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                const delay = element.getAttribute('data-delay') || 0;
+                
+                if (elementPosition < windowHeight - 100) {
+                    setTimeout(() => {
+                        element.classList.add('fade-in');
+                        element.classList.add('animated');
+                    }, delay * 300);
+                }
+            });
+        }
+        
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+        
+        // Initialize animations
+        function initAnimations() {
+            animateElements();
+            
+            // Set up intersection observer for counter animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            document.querySelectorAll('.stat-card').forEach(card => {
+                observer.observe(card);
+            });
+        }
+        
+        // Run on load and scroll
+        window.addEventListener('load', initAnimations);
+        window.addEventListener('scroll', animateElements);
+    </script>
+    
+    <!-- Back to Top Button -->
+    <a href="#" class="btn btn-primary btn-lg back-to-top shadow" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+    
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 100) {
+                $('.navbar').addClass('scrolled');
+                $('#backToTop').fadeIn();
+            } else {
+                $('.navbar').removeClass('scrolled');
+                $('#backToTop').fadeOut();
+            }
+        });
+        
+        // Back to top button
+        $('#backToTop').click(function(e) {
+            e.preventDefault();
+            $('html, body').animate({scrollTop: 0}, '300');
+        });
+        
+        // Initialize dropdowns
+        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'))
+        var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+            return new bootstrap.Dropdown(dropdownToggleEl)
+        });
+    </script>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+   
+    
+    <!-- Custom JavaScript for Animations -->
+    <script>
+        // Animation on Scroll
+        function animateElements() {
+            const elements = document.querySelectorAll('.animate-element');
+            
+            elements.forEach(element => {
+                const elementPosition = element.getBoundingClientRect().top;
+                const windowHeight = window.innerHeight;
+                const delay = element.getAttribute('data-delay') || 0;
+                
+                if (elementPosition < windowHeight - 100) {
+                    setTimeout(() => {
+                        element.classList.add('fade-in');
+                        element.classList.add('animated');
+                    }, delay * 300);
+                }
+            });
+        }
+        
+        // Counter Animation
+        function animateCounters() {
+            const counters = document.querySelectorAll('.stat-number');
+            const speed = 200;
+            
+            counters.forEach(counter => {
+                const target = +counter.getAttribute('data-count');
+                const count = +counter.innerText;
+                const increment = target / speed;
+                
+                if (count < target) {
+                    counter.innerText = Math.ceil(count + increment);
+                    setTimeout(animateCounters, 1);
+                } else {
+                    counter.innerText = target;
+                }
+            });
+        }
+
+         
+        
+        // Timeline Animation
+        function animateTimeline() {
+            const timelineItems = document.querySelectorAll('.timeline-item');
+            let delay = 0;
+            
+            timelineItems.forEach(item => {
+                setTimeout(() => {
+                    item.classList.add('animated');
+                }, delay);
+                delay += 300;
+            });
+        }
+        
+        // Initialize animations
+        function initAnimations() {
+            animateElements();
+            
+            // Set up intersection observer for counter animation
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        animateCounters();
+                        animateTimeline();
+                    }
+                });
+            }, { threshold: 0.3 });
+            
+            document.querySelector('.stats-section').querySelectorAll('.stat-item').forEach(item => {
+                observer.observe(item);
+            });
+            
+            document.querySelector('.timeline-section').querySelectorAll('.timeline-item').forEach(item => {
+                observer.observe(item);
+            });
+        }
+        
+        // Run on load and scroll
+        window.addEventListener('load', initAnimations);
+        window.addEventListener('scroll', animateElements);
+        
+        // Image hover effect
+        document.querySelectorAll('.about-img').forEach(img => {
+            img.addEventListener('mousemove', (e) => {
+                const xAxis = (window.innerWidth / 2 - e.pageX) / 25;
+                const yAxis = (window.innerHeight / 2 - e.pageY) / 25;
+                img.style.transform = `rotateY(${xAxis}deg) rotateX(${yAxis}deg)`;
+            });
+            
+            img.addEventListener('mouseenter', () => {
+                img.style.transition = 'none';
+            });
+            
+            img.addEventListener('mouseleave', () => {
+                img.style.transition = 'all 0.5s ease';
+                img.style.transform = 'rotateY(0deg) rotateX(0deg)';
+            });
+        });
+    </script>
+    
+</body>
+</html>

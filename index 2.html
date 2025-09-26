@@ -1,0 +1,985 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Development Course - FICER - Digital Education Institute</title>
+    <!-- Bootstrap 5 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #7e22ce;       /* Purple */
+            --primary-dark: #581c87;  /* Dark Purple */
+            --primary-light: #a855f7; /* Light Purple */
+            --white: #ffffff;
+            --light-bg: #f9fafb;
+            --text-dark: #1f2937;
+            --text-light: #6b7280;
+            --border: #e5e7eb;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        /* Header Styles */
+        .top-bar {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 8px 0;
+            font-size: 14px;
+        }
+        
+        .contact-info {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 12px;
+        }
+        
+        .social-link {
+            color: var(--white);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .social-link:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-2px);
+        }
+
+                  
+            /* Professional Navbar */
+        .navbar {
+            padding: 15px 0;
+            background-color: var(--white) !important;
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+        }
+        
+        .navbar.scrolled {
+            padding: 10px 0;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 26px;
+            color: var(--primary) !important;
+            display: flex;
+            align-items: center;
+        }
+        
+        .navbar-brand i {
+            margin-right: 10px;
+            font-size: 28px;
+            color: var(--primary);
+        }
+        
+        .nav-item {
+            margin: 0 5px;
+        }
+        
+        .nav-link {
+            font-weight: 500;
+            color: var(--text-dark) !important;
+            padding: 8px 15px !important;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary) !important;
+        }
+        
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 3px;
+            background: var(--primary);
+            bottom: 0;
+            left: 0;
+            border-radius: 3px;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover:after, .nav-link.active:after {
+            width: 100%;
+        }
+        
+        .dropdown-menu {
+            border: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            padding: 10px 0;
+            margin-top: 10px;
+        }
+        
+        .dropdown-item {
+            padding: 8px 20px;
+            font-weight: 500;
+            color: var(--text-dark);
+            transition: all 0.2s ease;
+        }
+        
+        .dropdown-item:hover {
+            background-color: var(--light-bg);
+            color: var(--primary);
+            padding-left: 25px;
+        }
+
+         /* colour */
+        :root {
+    --primary: #800080;       /* Pure Purple */
+    --primary-dark: #4B0082;  /* Dark Purple */
+    --primary-light: #BA55D3; /* Light Purple */
+    --accent: #FF69B4;        /* Pink Accent (rehne do for contrast) */
+    --white: #ffffff;
+    --light-bg: #F5E6FF;      /* Light Purple Background */
+    --text-dark: #2D0033;     /* Dark Purple for text */
+    --text-light: #7A5C99;    /* Light text shade */
+    --border: #D8BFD8;        /* Lavender border */
+}
+
+        /* Course Hero Section */
+        .course-hero {
+            background: linear-gradient(135deg, rgba(128, 0, 128, 0.9) 0%, rgba(75, 0, 130, 0.9) 100%), 
+                        url(web.jpg);
+            background-size: cover;
+            background-position: center;
+            padding: 120px 0 80px;
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .course-hero h1 {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .course-hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        /* Course Details Section */
+        .course-details {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .course-highlights {
+            background: var(--light-bg);
+            border-radius: 12px;
+            padding: 30px;
+            height: 100%;
+        }
+        
+        .highlight-card {
+            display: flex;
+            margin-bottom: 25px;
+        }
+        
+        .highlight-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: var(--white);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .highlight-content h5 {
+            color: var(--primary-dark);
+            margin-bottom: 5px;
+        }
+        
+        .highlight-content p {
+            color: var(--text-light);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        /* Curriculum Section */
+        .curriculum-section {
+            padding: 80px 0;
+            background-color: var(--light-bg);
+        }
+        
+        .module-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 20px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border-left: 4px solid var(--primary);
+        }
+        
+        .module-card h4 {
+            color: var(--primary-dark);
+            margin-bottom: 15px;
+        }
+        
+        .module-card ul {
+            padding-left: 20px;
+        }
+        
+        .module-card ul li {
+            margin-bottom: 8px;
+            color: var(--text-light);
+        }
+
+        /* Instructor Section */
+        .instructor-section {
+            padding: 80px 0;
+            background-color: var(--white);
+        }
+        
+        .instructor-card {
+            background: var(--white);
+            border-radius: 12px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            border: 1px solid var(--border);
+        }
+        
+               .instructor-img {
+    width: 180px;
+    height: 180px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin: 0 auto 20px;
+    border: 5px solid var(--light-bg);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.instructor-img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    border-color: var(--primary-light);
+}
+        
+        .instructor-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 10px;
+        }
+        
+        .instructor-card .position {
+            color: var(--primary);
+            font-weight: 500;
+            margin-bottom: 15px;
+        }
+        
+        .instructor-card p {
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: var(--white);
+            text-align: center;
+        }
+        
+        .cta-title {
+            font-size: 2.3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+        
+        .cta-text {
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto 40px;
+            opacity: 0.9;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            padding: 80px 0 0;
+        }
+        
+        .footer-logo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--white);
+            margin-bottom: 20px;
+            display: inline-block;
+        }
+        
+        .footer-about p {
+            opacity: 0.8;
+            margin-bottom: 20px;
+        }
+        
+        .footer-social {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .footer-social-link {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background-color: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--white);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-social-link:hover {
+            background-color: var(--white);
+            color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .footer-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+            color: var(--white);
+        }
+        
+        .footer-title:after {
+            content: '';
+            position: absolute;
+            width: 40px;
+            height: 2px;
+            background-color: var(--white);
+            bottom: 0;
+            left: 0;
+        }
+        
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+        
+        .footer-links a {
+            color: rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+        
+        .footer-links a:hover {
+            color: var(--white);
+            text-decoration: none;
+            padding-left: 5px;
+        }
+        
+        .footer-bottom {
+            background-color: rgba(0, 0, 0, 0.2);
+            padding: 20px 0;
+            margin-top: 50px;
+        }
+        
+        .footer-bottom-text {
+            text-align: center;
+            margin-bottom: 0;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Buttons */
+        .btn {
+            padding: 10px 24px;
+            border-radius: 8px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: var(--white);
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            border-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(126, 34, 206, 0.3);
+        }
+        
+        .btn-outline-primary {
+            color: var(--primary);
+            border-color: var(--primary);
+            background-color: transparent;
+        }
+        
+        .btn-outline-primary:hover {
+            background-color: var(--primary);
+            color: var(--white);
+            transform: translateY(-2px);
+        }
+        
+        .btn-light {
+            background-color: var(--white);
+            color: var(--primary);
+        }
+        
+        .btn-light:hover {
+            background-color: var(--light-bg);
+            color: var(--primary-dark);
+        }
+
+        /* Badges */
+        .course-badge {
+            display: inline-block;
+            padding: 5px 15px;
+            background-color: var(--primary-light);
+            color: var(--white);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-right: 10px;
+            margin-bottom: 10px;
+        }
+
+        /* Back to Top Button */
+        .back-to-top {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            display: none;
+        }
+
+        /* WhatsApp Button */
+        .whatsapp-btn {
+            position: fixed;
+            bottom: 80px;
+            right: 20px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background-color: #25D366;
+            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 99;
+            font-size: 24px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .whatsapp-btn:hover {
+            background-color: #128C7E;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+        /* Responsive Adjustments */
+        @media (max-width: 991.98px) {
+            .course-hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .cta-title {
+                font-size: 2rem;
+            }
+        }
+        
+        @media (max-width: 767.98px) {
+            .course-hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .cta-title {
+                font-size: 1.8rem;
+            }
+            
+            .footer {
+                text-align: center;
+            }
+            
+            .footer-title:after {
+                left: 50%;
+                transform: translateX(-50%);
+            }
+            
+            .footer-social {
+                justify-content: center;
+            }
+        }
+        
+        @media (max-width: 575.98px) {
+            .course-hero h1 {
+                font-size: 2rem;
+            }
+            
+            .top-bar-content {
+                flex-direction: column;
+                gap: 10px;
+                text-align: center;
+            }
+            
+            .contact-info {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+        <!-- Professional Navbar with Complete Linking -->
+ <!-- Navbar -->
+   <nav class="navbar navbar-expand-lg navbar-light sticky-top">
+        <div class="container">
+            <img src="image.png" alt="FICER Logo" width="200" height="140">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-expanded="false">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html"><b>Home</b></a>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="aboutDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive">
+                            About
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="aboutDropdown">
+                            <li><a class="dropdown-item" href="index 7.html">About Institute</a></li>
+                            <li><a class="dropdown-item" href="index 8.html">Facilities</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" id="coursesDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false" style="font-family: cursive;">
+                            Courses
+                        </a>
+                        <ul class="dropdown-menu" aria-labelledby="coursesDropdown">
+                            <li><a class="dropdown-item" href="index 1.html">All Courses</a></li>
+                            <li><a class="dropdown-item" href="index 2.html">Web Development</a></li>
+                            <li><a class="dropdown-item" href="index 3.html">Graphic Design</a></li>
+                            <li><a class="dropdown-item" href="index 4.html">Digital Marketing</a></li>
+                            <li><a class="dropdown-item" href="index 5.html">WordPress Development</a></li>
+                            <li><a class="dropdown-item" href="index 6.html">MS Office</a></li>
+                        </ul>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 9.html" style="font-family: cursive;">
+                            Admissions
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 10.html" style="font-family: cursive;">Contact</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index 11.html" style="font-family: cursive;">Blog</a>
+                    </li>
+                </ul>
+                <div class="ms-lg-3 mt-3 mt-lg-0">
+                    <a href="index 12.html" class="btn btn-primary">
+                        <i class="fas fa-paper-plane me-2"></i>Apply Now
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+    <!-- Course Hero Section -->
+    <section class="course-hero">
+        <div class="container">
+            <h1>Full Stack Web Development</h1>
+            <p>Master front-end and back-end technologies to build complete, modern web applications from scratch.</p>
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="#apply" class="btn btn-light btn-lg">
+                    <i class="fas fa-paper-plane me-2"></i>Apply Now
+                </a>
+                <a href="#curriculum" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-book-open me-2"></i>View Curriculum
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Course Details Section -->
+    <section class="course-details">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-8">
+                    <h2 class="mb-4">Course Overview</h2>
+                    <p class="lead">Our Full Stack Web Development course is designed to take you from beginner to professional developer, teaching you how to build complete web applications using the latest technologies.</p>
+                    
+                    <p>In this comprehensive program, you'll learn both front-end and back-end development, including HTML5, CSS3, JavaScript, React, Node.js, Express, and MongoDB. By the end of the course, you'll have a portfolio of projects demonstrating your skills to potential employers.</p>
+                    
+                    <h3 class="mt-5 mb-4">What You'll Learn</h3>
+                    <div class="row">
+                        <div class="col-md-6">
+                            <ul class="mb-4">
+                                <li>Build responsive websites with HTML5 & CSS3</li>
+                                <li>Create interactive UIs with JavaScript</li>
+                                <li>Develop single-page applications with React</li>
+                                <li>Design RESTful APIs with Node.js & Express</li>
+                            </ul>
+                        </div>
+                        <div class="col-md-6">
+                            <ul>
+                                <li>Work with databases (MongoDB & SQL)</li>
+                                <li>Implement user authentication</li>
+                                <li>Deploy applications to the cloud</li>
+                                <li>Follow industry best practices</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4">
+                        <span class="course-badge"><i class="fas fa-clock me-2"></i>3 Months</span>
+                        <span class="course-badge"><i class="fas fa-users me-2"></i>Max 20 Students</span>
+                        <span class="course-badge"><i class="fas fa-certificate me-2"></i>Certificate</span>
+                        <span class="course-badge"><i class="fas fa-briefcase me-2"></i>Placement Support</span>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="course-highlights">
+                        <h3 class="mb-4">Course Highlights</h3>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fas fa-laptop-code"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Hands-on Projects</h5>
+                                <p>Build 5+ real-world projects for your portfolio</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Expert Instruction</h5>
+                                <p>Learn from industry professionals with 10+ years experience</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Career Support</h5>
+                                <p>Resume building and interview preparation</p>
+                            </div>
+                        </div>
+                        
+                        <div class="highlight-card">
+                            <div class="highlight-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="highlight-content">
+                                <h5>Certification</h5>
+                                <p>Receive a recognized certificate upon completion</p>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center mt-4">
+                            <a href="#apply" class="btn btn-primary w-100">
+                                <i class="fas fa-paper-plane me-2"></i>Enroll Now
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Curriculum Section -->
+    <section class="curriculum-section" id="curriculum">
+        <div class="container">
+            <div class="text-center mb-5">
+                <h2 class="section-title">Course Curriculum</h2>
+                <p class="section-subtitle">Comprehensive modules covering all aspects of modern web development</p>
+            </div>
+            
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="module-card">
+                        <h4>Module 1: HTML5 & CSS3 Fundamentals</h4>
+                        <ul>
+                            <li>HTML5 semantic elements</li>
+                            <li>CSS3 styling and layouts</li>
+                            <li>Responsive design with Flexbox & Grid</li>
+                            <li>CSS animations and transitions</li>
+                            <li>Bootstrap framework</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="module-card">
+                        <h4>Module 2: JavaScript Essentials</h4>
+                        <ul>
+                            <li>JavaScript fundamentals</li>
+                            <li>DOM manipulation</li>
+                            <li>ES6+ features</li>
+                            <li>Asynchronous JavaScript</li>
+                            <li>API consumption with Fetch</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="module-card">
+                        <h4>Module 3: Frontend with React</h4>
+                        <ul>
+                            <li>React fundamentals</li>
+                            <li>Components and props</li>
+                            <li>State management</li>
+                            <li>React Hooks</li>
+                            <li>React Router</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="module-card">
+                        <h4>Module 4: Backend with Node.js</h4>
+                        <ul>
+                            <li>Node.js fundamentals</li>
+                            <li>Express framework</li>
+                            <li>RESTful API design</li>
+                            <li>Middleware concepts</li>
+                            <li>Error handling</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="module-card">
+                        <h4>Module 5: Databases</h4>
+                        <ul>
+                            <li>MongoDB with Mongoose</li>
+                            <li>SQL basics</li>
+                            <li>Database design</li>
+                            <li>CRUD operations</li>
+                            <li>Data relationships</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="col-md-6">
+                    <div class="module-card">
+                        <h4>Module 6: Deployment & DevOps</h4>
+                        <ul>
+                            <li>Git version control</li>
+                            <li>Deployment to Heroku</li>
+                            <li>CI/CD basics</li>
+                            <li>Performance optimization</li>
+                            <li>Security best practices</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Instructor Section -->
+    <section class="instructor-section" >
+        <div class="container" >
+            <div class="text-center mb-5">
+                <h2 class="section-title">Meet Your Instructor</h2>
+                <p class="section-subtitle">Learn from industry experts with real-world experience</p>
+            </div>
+            
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="instructor-card"  style="border: 3px solid purple; border-radius: 30px;">   
+                        <img src="ehtsham.jpeg" alt="Instructor" class="instructor-img">
+                        <h3>Ehtisham Sarwar</h3>
+                        <p class="position">Senior Web Developer & Instructor</p>
+                        <p>With over 10 years of experience in web development, Ali has worked with major tech companies and startups, building scalable web applications. He specializes in JavaScript frameworks and loves teaching the next generation of developers.</p>
+                        <div class="d-flex justify-content-center gap-3">
+                            <a href="#" class="btn btn-outline-primary btn-sm">
+                                <i class="fab fa-linkedin-in me-2"></i>LinkedIn
+                            </a>
+                            <a href="#" class="btn btn-outline-primary btn-sm">
+                                <i class="fab fa-github me-2"></i>GitHub
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- CTA Section -->
+    <section class="cta-section" id="apply">
+        <div class="container">
+            <h2 class="cta-title">Ready to Start Your Web Development Journey?</h2>
+            <p class="cta-text">Join our next batch and gain the skills you need to launch your career as a full-stack developer.</p>
+            <div class="d-flex gap-3 justify-content-center">
+                <a href="index 7.html" class="btn btn-light btn-lg">
+                    <i class="fas fa-paper-plane me-2"></i>Apply Now
+                </a>
+                <a href="index 10.html" class="btn btn-outline-light btn-lg">
+                    <i class="fas fa-question-circle me-2"></i>Have Questions?
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <a href="index.html" class="footer-logo">
+                        <i class="fas fa-graduation-cap me-2"></i>FICER
+                    </a>
+                    <div class="footer-about">
+                        <p>Fatima Institute of Computer Education & Resources (FICER) is a leading training institute providing quality digital education in Pakistan.</p>
+                        <div class="footer-social">
+                            <a href="#" class="footer-social-link"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="footer-social-link"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Quick Links</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="index 1.html">Courses</a></li>
+                        <li><a href="index 12.html">Admissions</a></li>
+                        <li><a href="index 10.html">Contact</a></li>
+                        <li><a href="index 11.html">Blog</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-2 col-md-4">
+                    <h3 class="footer-title">Courses</h3>
+                    <ul class="footer-links list-unstyled">
+                        <li><a href="index 2.html">Web Development</a></li>
+                        <li><a href="index 3.html">Graphic Design</a></li>
+                        <li><a href="index 4.html">Digital Marketing</a></li>
+                        <li><a href="index 5.html">WordPress Development</a></li>
+                        <li><a href="index 6.html">Mobile App Dev</a></li>
+                        <li><a href="index 1.html">Diploma Programs</a></li>
+                    </ul>
+                </div>
+                
+                <div class="col-lg-4 col-md-4">
+                    <h3 class="footer-title">Contact Us</h3>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-map-marker-alt mt-1 me-3"></i>
+                        <div>12km Near Faisalabad Road, Okara, Pakistan</div>
+                    </div>
+                    <div class="d-flex mb-3">
+                        <i class="fas fa-phone-alt mt-1 me-3"></i>
+                        <div>
+                            +92 300 1234567<br>
+                            +92 42 12345678
+                        </div>
+                    </div>
+                    <div class="d-flex">
+                        <i class="fas fa-envelope mt-1 me-3"></i>
+                        <div>
+                            info@ficer.edu.pk<br>
+                            admissions@ficer.edu.pk
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p class="footer-bottom-text mb-0">
+                    &copy; 2023 FICER - Fatima Institute of Computer Education & Resources. All Rights Reserved.
+                </p>
+            </div>
+        </div>
+    </footer>
+    
+    
+    <!-- Back to Top Button -->
+    <a href="#" class="btn btn-primary btn-lg back-to-top shadow" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </a>
+
+    <!-- WhatsApp Button -->
+    <a href="https://wa.me/923001234567" class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+    
+    <!-- Bootstrap 5 JS Bundle with Popper -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script>
+        // Navbar scroll effect
+        $(window).scroll(function() {
+            if ($(this).scrollTop() > 100) {
+                $('.navbar').addClass('scrolled');
+                $('#backToTop').fadeIn();
+            } else {
+                $('.navbar').removeClass('scrolled');
+                $('#backToTop').fadeOut();
+            }
+        });
+        
+        // Back to top button
+        $('#backToTop').click(function(e) {
+            e.preventDefault();
+            $('html, body').animate({scrollTop: 0}, '300');
+        });
+        
+        // Initialize dropdowns
+        var dropdownElementList = [].slice.call(document.querySelectorAll('.dropdown-toggle'))
+        var dropdownList = dropdownElementList.map(function (dropdownToggleEl) {
+            return new bootstrap.Dropdown(dropdownToggleEl)
+        });
+    </script>
+</body>
+</html>
